@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>مؤثر Go | منصة المؤثرين العرب</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <img src="new1.png" alt="مؤثر Go" class="logo-img">
+            <div class="logo-text">
+                مؤثر <span>Go</span>
+                <small>منصة المؤثرين العرب</small>
+            </div>
+        </div>
+        <div class="menu-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="mainNav">
+            <a href="#home" onclick="showPage('home'); return false;"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="#influencers" onclick="showPage('influencers'); return false;"><i class="fas fa-users-rays"></i> المؤثرون</a>
+            <a href="#about" onclick="showPage('about'); return false;"><i class="fas fa-circle-info"></i> من نحن</a>
+            <a href="#contact" onclick="showPage('contact'); return false;"><i class="fas fa-headset"></i> اتصل بنا</a>
+            <a id="merchantLink" class="hidden" href="#merchantDashboard" onclick="showPage('merchantDashboard'); return false;"><i class="fas fa-chart-simple"></i> لوحة التاجر</a>
+            <a id="influencerLink" class="hidden" href="#influencerDashboard" onclick="showPage('influencerDashboard'); return false;"><i class="fas fa-user-astronaut"></i> لوحة المؤثر</a>
+            <a id="chatLink" class="hidden" href="#chat" onclick="showPage('chat'); return false;"><i class="fas fa-message"></i> المحادثات</a>
+            <a id="logoutLink" class="hidden" onclick="logout(); return false;"><i class="fas fa-right-from-bracket"></i> خروج</a>
+            <a id="loginLink" href="#login" onclick="showPage('login'); return false;"><i class="fas fa-right-to-bracket"></i> دخول</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <!-- الصفحة الرئيسية -->
+        <div id="pageHome">
+            <div class="hero glass-card">
+                <h1>نعزز التأثير في <span class="gold">تسويق أفضل المؤثرين المحليين</span> لتناسب جمهورك</h1>
+                <p>صمم، أطلق، وراقب حملاتك التسويقية مع المؤثرين بكل احترافية</p>
+                <div class="hero-buttons">
+                    <button class="btn" onclick="showPage('merchantRegister')">ابدأ كتاجر</button>
+                    <button class="btn btn-secondary" onclick="showPage('influencerRegister')">انضم كمؤثر</button>
+                </div>
+            </div>
+
+            <div class="partners-section">
+                <div class="section-title"><h3><i class="fas fa-handshake"></i> شركاؤنا</h3></div>
+                <div class="partners-logos">
+                    <span>Aramex</span> <span>Careem</span> <span>Orange</span> <span>البنك العربي</span> <span>OpenSooq</span>
+                </div>
+            </div>
+
+            <div class="steps-section">
+                <div class="section-title"><h2><i class="fas fa-chart-line"></i> أربع خطوات لنجاح حملتك</h2></div>
+                <div class="steps-grid">
+                    <div class="step-card glass-card"><div class="step-number">1</div><i class="fas fa-bullseye"></i><h3>حدد هدفك</h3><p>مبيعات، شهرة، وصول</p></div>
+                    <div class="step-card glass-card"><div class="step-number">2</div><i class="fas fa-users"></i><h3>اختر الجمهور</h3><p>البلد، الفئة، الاهتمامات</p></div>
+                    <div class="step-card glass-card"><div class="step-number">3</div><i class="fas fa-coins"></i><h3>حدد الميزانية</h3><p>اختر المؤثر المناسب</p></div>
+                    <div class="step-card glass-card"><div class="step-number">4</div><i class="fas fa-chart-pie"></i><h3>تابع النتائج</h3><p>تقارير لحظية وأداء</p></div>
+                </div>
+            </div>
+
+            <div class="success-stories-section">
+                <div class="stories-header"><div class="stories-badge"><i class="fas fa-award"></i><span>شهادات موثقة</span></div><h2 class="stories-title">قصص نجاح <span class="gold">عملائنا</span></h2><p class="stories-subtitle">نفخر بنجاحات شركائنا في مختلف أنحاء الوطن العربي</p></div>
+                <div class="stories-grid">
+                    <div class="story-card"><div class="story-card-inner"><div class="story-card-front"><div class="story-quote-icon"><i class="fas fa-quote-right"></i></div><div class="story-content"><p class="story-text">"خلال 3 أشهر فقط، حققنا زيادة 200% في المبيعات"</p><div class="story-bottom"><div class="story-author"><div class="story-info"><h4>فاطمة العلي</h4><span><i class="fas fa-flag"></i> السعودية</span></div></div><div class="story-company"><i class="fas fa-store"></i><span>متجر جوري</span></div></div></div></div><div class="story-card-back"><i class="fas fa-chart-line"></i><p>تمكنت فاطمة من زيادة مبيعات متجرها بنسبة 200% خلال 3 أشهر</p></div></div></div>
+                    <div class="story-card"><div class="story-card-inner"><div class="story-card-front"><div class="story-quote-icon"><i class="fas fa-quote-right"></i></div><div class="story-content"><p class="story-text">"المؤثرون المناسبون حققوا لنا انتشاراً كبيراً"</p><div class="story-bottom"><div class="story-author"><div class="story-info"><h4>محمد رشيد</h4><span><i class="fas fa-flag"></i> مصر</span></div></div><div class="story-company"><i class="fas fa-utensils"></i><span>مكرونة رشيد</span></div></div></div></div><div class="story-card-back"><i class="fas fa-chart-simple"></i><p>المبيعات تضاعفت والمؤثرون حققوا لنا وصولاً غير مسبوق</p></div></div></div>
+                    <div class="story-card"><div class="story-card-inner"><div class="story-card-front"><div class="story-quote-icon"><i class="fas fa-quote-right"></i></div><div class="story-content"><p class="story-text">"أفضل قرار كان التعاون مع مؤثر Go"</p><div class="story-bottom"><div class="story-author"><div class="story-info"><h4>نور الشامسي</h4><span><i class="fas fa-flag"></i> الإمارات</span></div></div><div class="story-company"><i class="fas fa-spa"></i><span>بيوتي هب</span></div></div></div></div><div class="story-card-back"><i class="fas fa-chart-line"></i><p>حققنا وصول لأكثر من 500 ألف متابع في الخليج</p></div></div></div>
+                    <div class="story-card"><div class="story-card-inner"><div class="story-card-front"><div class="story-quote-icon"><i class="fas fa-quote-right"></i></div><div class="story-content"><p class="story-text">"وصلنا لأكثر من 50 ألف متابع خلال شهر"</p><div class="story-bottom"><div class="story-author"><div class="story-info"><h4>رنا الخطيب</h4><span><i class="fas fa-flag"></i> الأردن</span></div></div><div class="story-company"><i class="fas fa-utensils"></i><span>مطعم عمان جو</span></div></div></div></div><div class="story-card-back"><i class="fas fa-chart-line"></i><p>المبيعات تضاعفت 3 مرات بفضل مؤثر Go</p></div></div></div>
+                </div>
+            </div>
+
+            <div class="opinions-section">
+                <div class="section-title"><h2><i class="fas fa-comment-dots"></i> آراء عملائنا</h2></div>
+                <div class="opinions-grid">
+                    <div class="opinion-card glass-card"><div class="opinion-quote">"</div><p class="opinion-text">منصة مؤثر Go غيرت طريقة تسويقنا تماماً</p><div class="opinion-author"><strong>أحمد السيد</strong><span>مطعم عمان Go</span></div></div>
+                    <div class="opinion-card glass-card"><div class="opinion-quote">"</div><p class="opinion-text">بفضل المنصة وصلنا لشريحة جديدة من العملاء</p><div class="opinion-author"><strong>رنا الخطيب</strong><span>متجر زين للأزياء</span></div></div>
+                    <div class="opinion-card glass-card"><div class="opinion-quote">"</div><p class="opinion-text">وفرت علينا وقت وجهد كبير في البحث عن مؤثرين</p><div class="opinion-author"><strong>محمد العابد</strong><span>كافيه ريدان</span></div></div>
+                </div>
+            </div>
+
+            <div class="cta-section glass-card">
+                <h3>سجل كمؤثر مع <span class="gold">مؤثر Go</span> وعظم أرباحك وتأثيرك</h3>
+                <button class="btn" onclick="showPage('influencerRegister')">ابدأ كمؤثر</button>
+                <button class="btn btn-secondary" onclick="showPage('merchantRegister')">ابدأ كتاجر</button>
+            </div>
+        </div>
+
+        <!-- صفحة المؤثرون -->
+        <div id="pageInfluencers" class="hidden">
+            <div class="page-header"><i class="fas fa-users-rays"></i><h2>جميع المؤثرين في الوطن العربي</h2><p>اكتشف أفضل المؤثرين من مختلف الدول العربية للتعاون معهم</p></div>
+            <div class="filters glass-card">
+                <select id="filterCategory" onchange="filterInfluencers()"><option value="all">كل المجالات</option><option>جمال</option><option>موضة</option><option>طعام</option><option>تقنية</option><option>رياضة</option><option>ديني</option><option>سفر</option></select>
+                <select id="filterCity" onchange="filterInfluencers()"><option value="all">كل الدول</option><option>السعودية</option><option>مصر</option><option>الإمارات</option><option>الأردن</option><option>الكويت</option><option>قطر</option><option>عمان</option><option>البحرين</option></select>
+            </div>
+            <div id="allInfluencersList" class="influencers-grid-modern"></div>
+        </div>
+
+        <!-- تسجيل تاجر - نموذج متعدد الخطوات -->
+        <div id="pageMerchantRegister" class="hidden">
+            <div class="page-header"><i class="fas fa-user-plus"></i><h2>تسجيل تاجر جديد</h2><p>أكمل الخطوات التالية لإنشاء حسابك والبدء بحملاتك الإعلانية</p></div>
+            <div class="steps-progress">
+                <div class="step-progress-item active" data-step="1"><div class="step-progress-circle"><i class="fas fa-user"></i></div><span>شخصية</span></div>
+                <div class="step-progress-line"></div>
+                <div class="step-progress-item" data-step="2"><div class="step-progress-circle"><i class="fas fa-store"></i></div><span>المشروع</span></div>
+                <div class="step-progress-line"></div>
+                <div class="step-progress-item" data-step="3"><div class="step-progress-circle"><i class="fas fa-bullseye"></i></div><span>الجمهور</span></div>
+                <div class="step-progress-line"></div>
+                <div class="step-progress-item" data-step="4"><div class="step-progress-circle"><i class="fas fa-credit-card"></i></div><span>الميزانية</span></div>
+                <div class="step-progress-line"></div>
+                <div class="step-progress-item" data-step="5"><div class="step-progress-circle"><i class="fas fa-check"></i></div><span>تأكيد</span></div>
+            </div>
+            <form id="registerForm" class="glass-card multi-step-form">
+                <div class="form-step active" data-step="1"><div class="step-header"><i class="fas fa-user-circle"></i><h3>المعلومات الشخصية</h3><p>أدخل بياناتك الأساسية لإنشاء الحساب</p></div><div class="form-row"><div class="input-group"><label><i class="fas fa-user"></i> الاسم الكامل</label><input type="text" id="regName" placeholder="مثال: أحمد السيد" required></div><div class="input-group"><label><i class="fas fa-envelope"></i> البريد الإلكتروني</label><input type="email" id="regEmail" placeholder="example@email.com" required></div></div><div class="form-row"><div class="input-group"><label><i class="fas fa-phone-alt"></i> رقم الهاتف</label><input type="tel" id="regPhone" placeholder="+962 7XXXXXXX" required></div><div class="input-group"><label><i class="fas fa-lock"></i> كلمة المرور</label><input type="password" id="regPassword" placeholder="6 خانات على الأقل" required minlength="6"></div></div><div class="step-buttons"><button type="button" class="btn btn-next" onclick="nextStepM(2)">التالي <i class="fas fa-arrow-left"></i></button></div></div>
+                <div class="form-step" data-step="2"><div class="step-header"><i class="fas fa-building"></i><h3>معلومات المشروع</h3><p>حدثنا عن مشروعك التجاري</p></div><div class="form-row"><div class="input-group"><label><i class="fas fa-store"></i> اسم المشروع</label><input type="text" id="regProject" placeholder="مثال: متجر الأناقة" required></div><div class="input-group"><label><i class="fas fa-tag"></i> نوع المشروع</label><select id="regType" required><option value="">اختر النوع</option><option>ملابس وموضة</option><option>طعام ومطاعم</option><option>تقنية وإلكترونيات</option><option>جمال وعناية</option><option>خدمات</option><option>صحة ورياضة</option><option>منتجات منزلية</option><option>سياحة وسفر</option><option>تعليم وتدريب</option><option>غير ذلك</option></select></div></div><div class="form-row"><div class="input-group"><label><i class="fas fa-flag"></i> البلد</label><select id="regCountry" required><option value="">اختر البلد</option><option>السعودية</option><option>مصر</option><option>الإمارات</option><option>الأردن</option><option>الكويت</option><option>قطر</option><option>عمان</option><option>البحرين</option><option>اليمن</option><option>العراق</option><option>سوريا</option><option>لبنان</option><option>فلسطين</option><option>ليبيا</option><option>تونس</option><option>الجزائر</option><option>المغرب</option><option>السودان</option><option>موريتانيا</option></select></div><div class="input-group"><label><i class="fas fa-globe"></i> رابط الموقع/المتجر (اختياري)</label><input type="url" id="regWebsite" placeholder="https://..."></div></div><div class="input-group"><label><i class="fas fa-info-circle"></i> وصف المشروع</label><textarea id="regBio" rows="3" placeholder="اكتب وصفاً موجزاً عن مشروعك..."></textarea></div><div class="step-buttons"><button type="button" class="btn btn-secondary btn-prev" onclick="prevStepM(1)"><i class="fas fa-arrow-right"></i> السابق</button><button type="button" class="btn btn-next" onclick="nextStepM(3)">التالي <i class="fas fa-arrow-left"></i></button></div></div>
+                <div class="form-step" data-step="3"><div class="step-header"><i class="fas fa-bullseye"></i><h3>الجمهور المستهدف</h3><p>ساعدنا نفهم جمهورك</p></div><div class="input-group"><label><i class="fas fa-users"></i> الفئة العمرية</label><select id="regAgeGroup"><option value="">اختر الفئة</option><option>18 - 24 سنة</option><option>25 - 34 سنة</option><option>35 - 44 سنة</option><option>45 سنة فأكثر</option><option>جميع الفئات</option></select></div><div class="input-group"><label><i class="fas fa-hashtag"></i> الاهتمامات</label><div class="interests-grid" id="interestsGrid"><label class="interest-checkbox"><input type="checkbox" value="موضة"> <span><i class="fas fa-tshirt"></i> موضة</span></label><label class="interest-checkbox"><input type="checkbox" value="تقنية"> <span><i class="fas fa-laptop"></i> تقنية</span></label><label class="interest-checkbox"><input type="checkbox" value="رياضة"> <span><i class="fas fa-futbol"></i> رياضة</span></label><label class="interest-checkbox"><input type="checkbox" value="طعام"> <span><i class="fas fa-utensils"></i> طعام</span></label><label class="interest-checkbox"><input type="checkbox" value="جمال"> <span><i class="fas fa-spa"></i> جمال</span></label><label class="interest-checkbox"><input type="checkbox" value="سفر"> <span><i class="fas fa-plane"></i> سفر</span></label></div></div><div class="input-group"><label><i class="fas fa-share-alt"></i> المنصات المفضلة</label><div class="interests-grid"><label class="interest-checkbox"><input type="checkbox" value="Instagram"> <span><i class="fab fa-instagram"></i> إنستغرام</span></label><label class="interest-checkbox"><input type="checkbox" value="TikTok"> <span><i class="fab fa-tiktok"></i> تيك توك</span></label><label class="interest-checkbox"><input type="checkbox" value="YouTube"> <span><i class="fab fa-youtube"></i> يوتيوب</span></label><label class="interest-checkbox"><input type="checkbox" value="Snapchat"> <span><i class="fab fa-snapchat"></i> سناب شات</span></label></div></div><div class="step-buttons"><button type="button" class="btn btn-secondary btn-prev" onclick="prevStepM(2)"><i class="fas fa-arrow-right"></i> السابق</button><button type="button" class="btn btn-next" onclick="nextStepM(4)">التالي <i class="fas fa-arrow-left"></i></button></div></div>
+                <div class="form-step" data-step="4"><div class="step-header"><i class="fas fa-credit-card"></i><h3>الميزانية وطريقة الدفع</h3></div><div class="input-group"><label><i class="fas fa-coins"></i> الميزانية الشهرية</label><select id="regBudget" required><option value="">اختر الميزانية</option><option value="100-300">100 - 300 دينار</option><option value="300-700">300 - 700 دينار</option><option value="700-1500">700 - 1,500 دينار</option><option value="1500-3000">1,500 - 3,000 دينار</option><option value="3000+">أكثر من 3,000 دينار</option></select></div><div class="input-group"><label><i class="fas fa-wallet"></i> طريقة الدفع</label><div class="payment-methods-grid"><label class="payment-card"><input type="radio" name="paymentMethod" value="credit_card" required><div class="payment-card-inner"><div class="payment-icon"><i class="fas fa-credit-card"></i></div><span>بطاقة ائتمان</span><small>Visa / Mastercard</small></div></label><label class="payment-card"><input type="radio" name="paymentMethod" value="bank_transfer"><div class="payment-card-inner"><div class="payment-icon"><i class="fas fa-university"></i></div><span>تحويل بنكي</span><small>حوالة مباشرة</small></div></label><label class="payment-card"><input type="radio" name="paymentMethod" value="wallet"><div class="payment-card-inner"><div class="payment-icon"><i class="fas fa-mobile-alt"></i></div><span>محفظة إلكترونية</span><small>Apple Pay / Google Pay</small></div></label><label class="payment-card"><input type="radio" name="paymentMethod" value="cash"><div class="payment-card-inner"><div class="payment-icon"><i class="fas fa-money-bill-wave"></i></div><span>كاش</span><small>دفع عند الاستلام</small></div></label></div></div><div class="step-buttons"><button type="button" class="btn btn-secondary btn-prev" onclick="prevStepM(3)"><i class="fas fa-arrow-right"></i> السابق</button><button type="button" class="btn btn-next" onclick="nextStepM(5)">التالي <i class="fas fa-arrow-left"></i></button></div></div>
+                <div class="form-step" data-step="5"><div class="step-header"><i class="fas fa-check-circle"></i><h3>تأكيد البيانات</h3></div><div class="review-box" id="reviewData"></div><div class="terms-box" style="margin:20px 0;"><label><input type="checkbox" id="termsCheckbox" required> أوافق على <a onclick="showTerms()" style="color:#d4af37; cursor:pointer;">شروط الاستخدام</a></label></div><div class="step-buttons"><button type="button" class="btn btn-secondary btn-prev" onclick="prevStepM(4)"><i class="fas fa-arrow-right"></i> السابق</button><button type="submit" class="btn"><i class="fas fa-user-check"></i> تأكيد التسجيل</button></div></div>
+            </form>
+        </div>
+
+        <!-- تسجيل مؤثر - نموذج متعدد الخطوات -->
+        <div id="pageInfluencerRegister" class="hidden">
+            <div class="page-header"><i class="fas fa-user-plus"></i><h2>تسجيل مؤثر جديد</h2><p>أكمل الخطوات لإنشاء ملفك الشخصي وابدأ رحلتك</p></div>
+            <div class="steps-progress" id="infStepsProgress">
+                <div class="step-progress-item active" data-step="1"><div class="step-progress-circle"><i class="fas fa-user"></i></div><span>شخصية</span></div>
+                <div class="step-progress-line"></div>
+                <div class="step-progress-item" data-step="2"><div class="step-progress-circle"><i class="fas fa-tag"></i></div><span>المجال</span></div>
+                <div class="step-progress-line"></div>
+                <div class="step-progress-item" data-step="3"><div class="step-progress-circle"><i class="fas fa-link"></i></div><span>روابط</span></div>
+                <div class="step-progress-line"></div>
+                <div class="step-progress-item" data-step="4"><div class="step-progress-circle"><i class="fas fa-pen"></i></div><span>نبذة</span></div>
+                <div class="step-progress-line"></div>
+                <div class="step-progress-item" data-step="5"><div class="step-progress-circle"><i class="fas fa-check"></i></div><span>تأكيد</span></div>
+            </div>
+            <form id="influencerRegForm" class="glass-card multi-step-form">
+                <div class="form-step active" data-step="1"><div class="step-header"><i class="fas fa-user-circle"></i><h3>المعلومات الشخصية</h3><p>أدخل اسمك وصورتك الشخصية</p></div><div class="form-row"><div class="input-group"><label><i class="fas fa-user"></i> الاسم الكامل *</label><input type="text" id="infName" placeholder="مثال: سارة العلي" required></div><div class="input-group"><label><i class="fas fa-user-tag"></i> الاسم المستعار (اختياري)</label><input type="text" id="infNickname" placeholder="مثال: سارة بيوتي"></div></div><div class="input-group"><label><i class="fas fa-camera"></i> الصورة الشخصية</label><div class="upload-area" onclick="document.getElementById('infProfileImageInput').click()"><i class="fas fa-cloud-upload-alt"></i><span id="infImageLabel">اختر صورة شخصية من جهازك</span><small>JPG, PNG, GIF (اختياري)</small></div><input type="file" id="infProfileImageInput" accept="image/*" style="display:none;"><input type="hidden" id="infImage" value=""></div><div class="step-buttons"><button type="button" class="btn btn-next" onclick="nextStepI(2)">التالي <i class="fas fa-arrow-left"></i></button></div></div>
+                <div class="form-step" data-step="2"><div class="step-header"><i class="fas fa-tag"></i><h3>المجال والإحصائيات</h3><p>حدد مجالك وموقعك</p></div><div class="form-row"><div class="input-group"><label><i class="fas fa-tag"></i> التخصص *</label><select id="infCategory" required><option value="">اختر التخصص</option><option>جمال</option><option>موضة</option><option>طعام</option><option>تقنية</option><option>رياضة</option><option>ديني</option><option>سفر</option><option>تجميل</option><option>ألعاب</option><option>تعليم</option></select></div><div class="input-group"><label><i class="fas fa-flag"></i> البلد *</label><select id="infCountry" required><option value="">اختر البلد</option><option>السعودية</option><option>مصر</option><option>الإمارات</option><option>الأردن</option><option>الكويت</option><option>قطر</option><option>عمان</option><option>البحرين</option><option>اليمن</option><option>العراق</option><option>سوريا</option><option>لبنان</option><option>فلسطين</option><option>ليبيا</option><option>تونس</option><option>الجزائر</option><option>المغرب</option><option>السودان</option><option>موريتانيا</option></select></div></div><div class="input-group"><label><i class="fas fa-chart-line"></i> عدد المتابعين *</label><input type="number" id="infFollowers" placeholder="مثال: 12500" required></div><div class="step-buttons"><button type="button" class="btn btn-secondary btn-prev" onclick="prevStepI(1)"><i class="fas fa-arrow-right"></i> السابق</button><button type="button" class="btn btn-next" onclick="nextStepI(3)">التالي <i class="fas fa-arrow-left"></i></button></div></div>
+                <div class="form-step" data-step="3"><div class="step-header"><i class="fas fa-link"></i><h3>روابط حسابات التواصل</h3><p>أضف روابط حساباتك ليتمكن أصحاب المشاريع من متابعتك</p></div><div class="input-group"><label><i class="fab fa-facebook"></i> فيسبوك</label><input type="url" id="infFacebook" placeholder="https://facebook.com/..."></div><div class="input-group"><label><i class="fab fa-instagram"></i> إنستغرام</label><input type="url" id="infInstagram" placeholder="https://instagram.com/..."></div><div class="input-group"><label><i class="fab fa-snapchat"></i> سناب شات</label><input type="url" id="infSnapchat" placeholder="https://snapchat.com/add/..."></div><div class="input-group"><label><i class="fab fa-tiktok"></i> تيك توك</label><input type="url" id="infTiktok" placeholder="https://tiktok.com/@..."></div><div class="input-group"><label><i class="fab fa-youtube"></i> يوتيوب</label><input type="url" id="infYoutube" placeholder="https://youtube.com/@..."></div><div class="step-buttons"><button type="button" class="btn btn-secondary btn-prev" onclick="prevStepI(2)"><i class="fas fa-arrow-right"></i> السابق</button><button type="button" class="btn btn-next" onclick="nextStepI(4)">التالي <i class="fas fa-arrow-left"></i></button></div></div>
+                <div class="form-step" data-step="4"><div class="step-header"><i class="fas fa-pen"></i><h3>نبذة تعريفية</h3><p>اكتب عن أسلوبك ومحتواك لتعريف أصحاب المشاريع بك</p></div><div class="input-group"><label><i class="fas fa-info-circle"></i> نبذة عن أسلوبك ومحتواك *</label><textarea id="infBio" rows="5" placeholder="اكتب نبذة عن نفسك، أسلوبك في تقديم المحتوى، ونوع المحتوى اللي تقدمه..." required></textarea></div><div class="step-buttons"><button type="button" class="btn btn-secondary btn-prev" onclick="prevStepI(3)"><i class="fas fa-arrow-right"></i> السابق</button><button type="button" class="btn btn-next" onclick="nextStepI(5)">التالي <i class="fas fa-arrow-left"></i></button></div></div>
+                <div class="form-step" data-step="5"><div class="step-header"><i class="fas fa-check-circle"></i><h3>تأكيد البيانات</h3><p>راجع بياناتك وأدخل معلومات الحساب</p></div><div class="form-row"><div class="input-group"><label><i class="fas fa-envelope"></i> البريد الإلكتروني *</label><input type="email" id="infEmail" placeholder="example@email.com" required></div><div class="input-group"><label><i class="fas fa-lock"></i> كلمة المرور *</label><input type="password" id="infPassword" placeholder="6 خانات على الأقل" required minlength="6"></div></div><div class="review-box" id="infReviewData"></div><div class="terms-box" style="margin:20px 0;"><label><input type="checkbox" id="infTermsCheckbox" required> أوافق على <a onclick="showTerms()" style="color:#d4af37; cursor:pointer;">شروط الاستخدام</a> وسياسة الخصوصية</label></div><div class="step-buttons"><button type="button" class="btn btn-secondary btn-prev" onclick="prevStepI(4)"><i class="fas fa-arrow-right"></i> السابق</button><button type="submit" class="btn"><i class="fas fa-user-check"></i> تأكيد التسجيل</button></div></div>
+            </form>
+        </div>
+
+        <!-- لوحة التاجر - تصميم عصري جديد -->
+        <div id="pageMerchantDashboard" class="hidden">
+            <div class="dashboard-header">
+                <div class="dashboard-welcome"><h2><i class="fas fa-chart-pie"></i> لوحة تحكم التاجر</h2><p>مرحباً بك، أدر حملاتك وتابع نتائجك</p></div>
+                <div class="dashboard-actions">
+                    <button class="btn-dashboard" onclick="showPage('influencers')"><i class="fas fa-search"></i> استعراض المؤثرين</button>
+                    <button class="btn-dashboard" onclick="showEditMerchantProfile()"><i class="fas fa-edit"></i> تعديل الملف</button>
+                    <button class="btn-dashboard secondary" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> تحميل PDF</button>
+                    <button class="btn-dashboard secondary" onclick="showPrivacy()"><i class="fas fa-shield-alt"></i> الخصوصية</button>
+                </div>
+            </div>
+            <div class="merchant-profile-section" id="merchantProfileSection"></div>
+            <div class="inf-stats-row" id="merchantStatsRow"></div>
+            <div class="dashboard-grid">
+                <div class="dashboard-main">
+                    <div class="dashboard-card"><div class="dashboard-card-header"><h3><i class="fas fa-plus-circle"></i> إنشاء حملة جديدة</h3></div><div class="dashboard-card-body"><form id="campaignForm" class="campaign-form-new"><div class="form-row"><div class="input-group"><label><i class="fas fa-flag"></i> البلد المستهدف</label><select id="campCity" required><option value="">اختر البلد</option><option>السعودية</option><option>مصر</option><option>الإمارات</option><option>الأردن</option><option>الكويت</option><option>قطر</option><option>عمان</option><option>البحرين</option><option>اليمن</option><option>العراق</option><option>سوريا</option><option>لبنان</option><option>فلسطين</option><option>ليبيا</option><option>تونس</option><option>الجزائر</option><option>المغرب</option><option>السودان</option><option>موريتانيا</option><option>البلد كاملة</option></select></div><div class="input-group"><label><i class="fas fa-coins"></i> الميزانية (دينار)</label><input type="number" id="campBudget" placeholder="الميزانية" required></div></div><div class="form-row"><div class="input-group"><label><i class="fas fa-calendar-alt"></i> المدة (أيام)</label><input type="number" id="campDays" placeholder="المدة" required></div></div><div class="input-group"><label><i class="fas fa-info-circle"></i> تفاصيل الحملة</label><textarea id="campDetails" rows="3" placeholder="اكتب تفاصيل الحملة..." required></textarea></div><button type="submit" class="btn-dashboard" style="width:100%;justify-content:center;"><i class="fas fa-search"></i> ابحث عن مؤثرين</button></form></div></div>
+                    <div class="dashboard-card"><div class="dashboard-card-header"><h3><i class="fas fa-users-rays"></i> اقتراح مؤثرين</h3></div><div class="dashboard-card-body"><div id="suggestedInfluencers" class="influencers-grid"></div></div></div>
+                </div>
+                <div class="dashboard-sidebar">
+                    <div class="dashboard-card"><div class="dashboard-card-header"><h3><i class="fas fa-chart-pie"></i> تقارير وأرباح</h3></div><div class="dashboard-card-body" id="merchantReportsNew"></div></div>
+                    <div class="dashboard-card"><div class="dashboard-card-header"><h3><i class="fas fa-chart-line"></i> تقارير ROI</h3></div><div class="dashboard-card-body" id="roiReportsNew"></div></div>
+                    <div class="dashboard-card"><div class="dashboard-card-header"><h3><i class="fas fa-history"></i> حملاتي السابقة</h3></div><div class="dashboard-card-body" id="merchantCampaignsNew"></div></div>
+                </div>
+            </div>
+            <div class="dashboard-card" style="margin-top:25px;"><canvas id="merchantChart" width="400" height="200" style="max-width:100%; margin:10px 0;"></canvas></div>
+        </div>
+
+        <!-- لوحة المؤثر - تصميم عصري جديد -->
+        <div id="pageInfluencerDashboard" class="hidden">
+            <div class="dashboard-header">
+                <div class="dashboard-welcome"><h2><i class="fas fa-bullseye"></i> لوحة تحكم المؤثر</h2><p>مرحباً بك، تابع عروضك وحملاتك وأرباحك</p></div>
+                <div class="dashboard-actions">
+                    <button class="btn-dashboard" onclick="showEditProfile()"><i class="fas fa-edit"></i> تعديل الملف</button>
+                    <button class="btn-dashboard secondary" onclick="requestWithdraw()"><i class="fas fa-wallet"></i> سحب الأرباح</button>
+                    <button class="btn-dashboard secondary" onclick="showPrivacy()"><i class="fas fa-shield-alt"></i> الخصوصية</button>
+                </div>
+            </div>
+            <div class="inf-profile-section" id="influencerProfileSection"></div>
+            <div class="inf-stats-row" id="influencerStatsRow"></div>
+            <div class="dashboard-grid">
+                <div class="dashboard-main">
+                    <div class="dashboard-card"><div class="dashboard-card-header"><h3><i class="fas fa-gift"></i> العروض الواصلة</h3><div class="offer-filters" id="offerFilters"></div></div><div class="dashboard-card-body" id="influencerOffersNew"></div></div>
+                    <div class="dashboard-card"><div class="dashboard-card-header"><h3><i class="fas fa-tasks"></i> حملاتي الحالية</h3></div><div class="dashboard-card-body" id="influencerCampaignsNew"></div></div>
+                </div>
+                <div class="dashboard-sidebar">
+                    <div class="wallet-card-new" id="influencerWalletNew"></div>
+                    <div class="dashboard-card"><div class="dashboard-card-header"><h3><i class="fas fa-medal"></i> الشارات</h3></div><div class="dashboard-card-body" id="badgesContainerNew"></div></div>
+                    <div class="dashboard-card"><div class="dashboard-card-header"><h3><i class="fas fa-link"></i> حساباتي</h3></div><div class="dashboard-card-body" id="infSocialLinks"></div></div>
+                </div>
+            </div>
+            <!-- معرض أعمالي - متطور -->
+            <div class="dashboard-card" style="margin-top:25px;">
+                <div class="dashboard-card-header">
+                    <h3><i class="fas fa-images"></i> معرض أعمالي</h3>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <select id="portfolioFilter" onchange="filterPortfolio()" style="padding:6px 12px;border-radius:20px;border:1px solid #e2e8f0;font-family:'Tajawal';font-size:12px;width:auto;margin:0;">
+                            <option value="all">كل الأعمال</option>
+                            <option value="إعلان"><i class="fas fa-bullhorn"></i> إعلان</option>
+                            <option value="فيديو"><i class="fas fa-video"></i> فيديو</option>
+                            <option value="صورة"><i class="fas fa-image"></i> صورة</option>
+                            <option value="ريلز"><i class="fas fa-mobile-alt"></i> ريلز</option>
+                            <option value="تعاون"><i class="fas fa-handshake"></i> تعاون</option>
+                        </select>
+                        <button class="btn-dashboard small" onclick="addPortfolioItemNew()"><i class="fas fa-plus"></i> إضافة عمل</button>
+                    </div>
+                </div>
+                <div class="dashboard-card-body" id="portfolioContainerNew"></div>
+            </div>
+            <div class="dashboard-card" style="margin-top:25px;"><canvas id="influencerChart" width="400" height="200" style="max-width:100%; margin:10px 0;"></canvas></div>
+        </div>
+
+        <!-- 🆕 صفحة تعديل بيانات التاجر -->
+        <div id="pageMerchantEdit" class="hidden">
+            <div class="page-header"><i class="fas fa-edit"></i><h2>تعديل بياناتي كتاجر</h2></div>
+            <form id="merchantEditForm" class="glass-card">
+                <div class="form-row">
+                    <div class="input-group"><label><i class="fas fa-user"></i> الاسم الكامل</label><input type="text" id="editMerchantName" placeholder="الاسم الكامل"></div>
+                    <div class="input-group"><label><i class="fas fa-store"></i> اسم المشروع</label><input type="text" id="editMerchantProject" placeholder="اسم المشروع"></div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label><i class="fas fa-envelope"></i> البريد الإلكتروني</label><input type="email" id="editMerchantEmail" placeholder="البريد الإلكتروني"></div>
+                    <div class="input-group"><label><i class="fas fa-phone-alt"></i> رقم الهاتف</label><input type="text" id="editMerchantPhone" placeholder="رقم الهاتف"></div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label><i class="fas fa-tag"></i> نوع المشروع</label><select id="editMerchantType"><option value="">اختر النوع</option><option>ملابس وموضة</option><option>طعام ومطاعم</option><option>تقنية وإلكترونيات</option><option>جمال وعناية</option><option>خدمات</option><option>صحة ورياضة</option><option>منتجات منزلية</option><option>سياحة وسفر</option><option>تعليم وتدريب</option><option>غير ذلك</option></select></div>
+                    <div class="input-group"><label><i class="fas fa-flag"></i> البلد</label><select id="editMerchantCountry"><option value="">اختر البلد</option><option>السعودية</option><option>مصر</option><option>الإمارات</option><option>الأردن</option><option>الكويت</option><option>قطر</option><option>عمان</option><option>البحرين</option><option>اليمن</option><option>العراق</option><option>سوريا</option><option>لبنان</option><option>فلسطين</option><option>ليبيا</option><option>تونس</option><option>الجزائر</option><option>المغرب</option><option>السودان</option><option>موريتانيا</option></select></div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group"><label><i class="fas fa-globe"></i> رابط الموقع</label><input type="url" id="editMerchantWebsite" placeholder="https://..."></div>
+                    <div class="input-group"><label><i class="fas fa-lock"></i> كلمة مرور جديدة</label><input type="password" id="editMerchantPassword" placeholder="اتركه فارغاً إذا لم ترغب بالتغيير"></div>
+                </div>
+                <div class="input-group"><label><i class="fas fa-info-circle"></i> وصف المشروع</label><textarea id="editMerchantBio" rows="3" placeholder="وصف المشروع..."></textarea></div>
+                <div style="display:flex;gap:15px;">
+                    <button type="submit" class="btn" style="flex:1;justify-content:center;"><i class="fas fa-check"></i> حفظ التعديلات</button>
+                    <button type="button" class="btn btn-secondary" onclick="showPage('merchantDashboard')" style="flex:1;justify-content:center;"><i class="fas fa-times"></i> إلغاء</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- باقي الصفحات -->
+        <div id="pageInfluencerEdit" class="hidden"><div class="page-header"><i class="fas fa-edit"></i><h2>تعديل بياناتي الشخصية</h2></div><form id="influencerEditForm" class="glass-card"><div class="upload-area" onclick="document.getElementById('profileImageInput').click()"><i class="fas fa-camera"></i><span>اختر صورة شخصية</span></div><input type="file" id="profileImageInput" accept="image/*" style="display:none;"><div class="form-row"><input type="text" id="editName" placeholder="الاسم الكامل"><input type="number" id="editFollowers" placeholder="المتابعين"></div><div class="form-row"><select id="editCategory"></select><select id="editCity"></select></div><div class="form-row"><input type="url" id="editImage" placeholder="رابط الصورة"><input type="url" id="editInstagram" placeholder="إنستغرام"></div><div class="form-row"><input type="url" id="editTiktok" placeholder="تيك توك"></div><textarea id="editBio" rows="3" placeholder="وصف"></textarea><button type="submit" class="btn">حفظ</button><button type="button" class="btn btn-secondary" onclick="showPage('influencerDashboard')">إلغاء</button></form></div>
+        <div id="pageLogin" class="hidden"><div class="page-header"><i class="fas fa-right-to-bracket"></i><h2>تسجيل الدخول</h2></div><form id="loginForm" class="glass-card"><input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required><input type="password" id="loginPassword" placeholder="كلمة المرور" required><select id="loginType"><option value="merchant">تاجر</option><option value="influencer">مؤثر</option></select><button type="submit" class="btn">دخول</button></form></div>
+        <div id="pageAbout" class="hidden">
+            <div class="page-header"><i class="fas fa-circle-info"></i><h2>من نحن</h2></div>
+            <div class="about-content glass-card">
+                <p>"نحن فريق واحد، جمعنا بين الخبرة التقنية والرؤية التسويقية لنصنع 'مؤثر Go'، منصة عربية بمعايير عالمية، هدفها تمكين المؤثرين ودعم المشاريع الصغيرة للوصول إلى جمهورهم بأسهل وأذكى الطرق."</p>
+                <div class="founders-section">
+                    <h4><i class="fas fa-users"></i> مؤسسو المنصة</h4>
+                    <ul class="founders-list">
+                        <li><strong>صبحي القيسي</strong> - خبير في التسويق عبر المؤثرين وإدارة الحملات الإعلانية</li>
+                        <li><strong>ضيف الله الزعبي</strong> - متخصص في تطوير المنصات الرقمية وتجربة المستخدم</li>
+                        <li><strong>بتول الخوالدة</strong> - خبيرة في تحليل البيانات وقياس أداء الحملات التسويقية</li>
+                        <li><strong>يزن الحسبان</strong> - متخصص في استراتيجيات التواصل الاجتماعي وبناء العلامات التجارية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="pageContact" class="hidden"><div class="page-header"><i class="fas fa-headset"></i><h2>اتصل بنا</h2></div><div class="social-contact-icons"><a href="mailto:info@muathirjo.com" class="social-icon" target="_blank"><i class="fas fa-envelope-circle-check"></i><span>البريد</span></a><a href="tel:0791234567" class="social-icon" target="_blank"><i class="fas fa-mobile-screen-button"></i><span>اتصل</span></a><a href="https://instagram.com" class="social-icon" target="_blank"><i class="fab fa-instagram"></i><span>إنستغرام</span></a><a href="https://wa.me/962791234567" class="social-icon" target="_blank"><i class="fab fa-whatsapp"></i><span>واتساب</span></a></div></div>
+        
+        <!-- صفحة تفاصيل المؤثر -->
+        <div id="pageInfluencerDetail" class="hidden"><div id="detailContent"></div></div>
+        
+        <div id="pageChat" class="hidden"><div class="page-header"><i class="fas fa-message"></i><h2>المحادثات</h2></div><div class="chat-container glass-card"><div class="chat-users"><h3>جهات الاتصال</h3><div id="chatUsersList"></div></div><div class="chat-messages-area"><div id="chatHeader"></div><div id="chatMessages" class="chat-messages"></div><div class="chat-input-area"><input type="text" id="chatInput" placeholder="اكتب رسالتك..."><button class="btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i> إرسال</button></div></div></div></div>
+        <div id="pageUploadContent" class="hidden"><div class="page-header"><i class="fas fa-upload"></i><h2>رفع محتوى الحملة</h2></div><form id="uploadForm" class="glass-card"><input type="url" id="contentLink" placeholder="رابط المنشور" required><textarea id="contentDescription" rows="3" placeholder="وصف المحتوى"></textarea><button type="submit" class="btn">رفع</button></form></div>
+        <div id="pageRating" class="hidden"><div class="page-header"><i class="fas fa-star"></i><h2><i class="fas fa-star" style="color:#f59e0b;"></i> تقييم التعاون</h2></div><div id="ratingContent" class="glass-card"><h3 id="ratingTargetName"></h3><div class="rating-stars"><span class="rating-star" onclick="submitRating(1)"><i class="fas fa-star"></i></span><span class="rating-star" onclick="submitRating(2)"><i class="fas fa-star"></i></span><span class="rating-star" onclick="submitRating(3)"><i class="fas fa-star"></i></span><span class="rating-star" onclick="submitRating(4)"><i class="fas fa-star"></i></span><span class="rating-star" onclick="submitRating(5)"><i class="fas fa-star"></i></span></div><textarea id="ratingComment" rows="3" placeholder="<i class="fas fa-clipboard-list"></i> اكتب تعليقك (اختياري)..."></textarea><button class="btn" onclick="submitRatingWithComment()"><i class="fas fa-envelope"></i> إرسال التقييم</button></div></div>
+        <div id="termsModal" class="modal hidden"><div class="modal-content glass-card"><span class="close" onclick="closeTerms()">&times;</span><h3>شروط الاستخدام</h3><p>1. استخدام قانوني. 2. بيانات صحيحة. 3. المنصة وسيط. 4. رسوم 10%.</p><button class="btn" onclick="closeTerms()">إغلاق</button></div></div>
+
+        <!-- مودال إضافة عمل جديد للمعرض -->
+        <div id="portfolioModal" class="modal hidden">
+            <div class="modal-content glass-card" style="max-width:550px;">
+                <span class="close" onclick="closePortfolioModal()">&times;</span>
+                <h3 style="margin-bottom:20px;"><i class="fas fa-palette"></i> إضافة عمل جديد للمعرض</h3>
+                <div class="input-group"><label><i class="fas fa-tag"></i> نوع العمل</label><select id="portfolioType"><option>إعلان</option><option>فيديو</option><option>صورة</option><option>ريلز</option><option>تعاون</option></select></div>
+                <div class="input-group"><label><i class="fas fa-link"></i> رابط العمل (صورة أو فيديو)</label><input type="url" id="portfolioLink" placeholder="https://..." required></div>
+                <div class="input-group"><label><i class="fas fa-info-circle"></i> وصف العمل</label><textarea id="portfolioDesc" rows="2" placeholder="وصف مختصر..."></textarea></div>
+                <div class="input-group"><label><i class="fas fa-building"></i> اسم العلامة التجارية (اختياري)</label><input type="text" id="portfolioBrand" placeholder="مثال: متجر زين"></div>
+                <div class="input-group"><label><i class="fas fa-chart-line"></i> عدد المشاهدات (اختياري)</label><input type="number" id="portfolioViews" placeholder="مثال: 5000"></div>
+                <button class="btn" onclick="savePortfolioItem()" style="width:100%;justify-content:center;"><i class="fas fa-check"></i> حفظ العمل</button>
+            </div>
+        </div>
+
+        <!-- مودال عرض العمل بشكل موسع -->
+        <div id="portfolioViewModal" class="modal hidden">
+            <div class="modal-content glass-card" style="max-width:700px;" id="portfolioViewContent"></div>
+        </div>
+
+        <!-- صفحة بوابة الدفع -->
+        <div id="pagePayment" class="hidden"><div class="page-header"><i class="fas fa-credit-card"></i><h2><i class="fas fa-credit-card"></i> بوابة الدفع الآمن</h2><p>أكمل عملية الدفع بأمان تام</p></div><div class="payment-gateway glass-card" id="paymentGatewayContent"></div></div>
+
+        <!-- صفحة العقد الإلكتروني -->
+        <div id="pageContract" class="hidden"><div class="page-header"><i class="fas fa-file-contract"></i><h2><i class="fas fa-file-contract"></i> العقد الإلكتروني</h2></div><div class="contract-content glass-card" id="contractContent"></div></div>
+
+        <!-- مودال سياسة الخصوصية -->
+        <div id="privacyModal" class="modal hidden"><div class="modal-content glass-card" style="max-width:600px;"><span class="close" onclick="closePrivacy()">&times;</span><h3><i class="fas fa-lock"></i> سياسة الخصوصية</h3><div class="privacy-text"><p><strong>نحن في منصة مؤثر Go نولي خصوصية مستخدمينا أهمية قصوى.</strong></p><p><i class="fas fa-check-circle" style="color:#27ae60;"></i> جميع البيانات مشفرة ومحمية بتقنيات حديثة.</p><p><i class="fas fa-check-circle" style="color:#27ae60;"></i> لا نشارك معلوماتك الشخصية مع أي طرف ثالث.</p><p><i class="fas fa-check-circle" style="color:#27ae60;"></i> تستخدم المنصة بروتوكولات أمان متقدمة (SSL).</p><p><i class="fas fa-check-circle" style="color:#27ae60;"></i> كلمات المرور مشفرة وغير قابلة للاختراق.</p><p><i class="fas fa-check-circle" style="color:#27ae60;"></i> يحق لك طلب حذف بياناتك في أي وقت.</p><p><i class="fas fa-check-circle" style="color:#27ae60;"></i> نوثق الحسابات الموثوقة بعلامة التحقق الزرقاء.</p></div><button class="btn" onclick="closePrivacy()">حسناً، فهمت</button></div></div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col"><h4>عن المنصة</h4><p>منصة عربية لربط المشاريع الصغيرة بالمؤثرين الناشئين.</p></div>
+            <div class="footer-col"><h4>روابط سريعة</h4><ul><li><a onclick="showPage('home')">الرئيسية</a></li><li><a onclick="showPage('influencers')">المؤثرون</a></li><li><a onclick="showPage('about')">من نحن</a></li><li><a onclick="showPrivacy()" style="cursor:pointer;color:#d4af37;"><i class="fas fa-lock"></i> سياسة الخصوصية</a></li></ul></div>
+            <div class="footer-col"><h4>تواصل</h4><p><i class="fas fa-envelope"></i> info@muathirjo.com</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2025 مؤثر Go - جميع الحقوق محفوظة | <a onclick="showPrivacy()" style="cursor:pointer;color:#d4af37;"><i class="fas fa-lock"></i> سياسة الخصوصية</a></p></div>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
